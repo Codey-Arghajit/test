@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b14">
+  <meta name="description" content="Nexora — ideas into impact. A futuristic technology landing page demo.">
+  <title>NEXORA — Ideas Into Impact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#080b14;--panel:#101625;--muted:#9aa5ba;--text:#f4f7ff;--cyan:#65e6e0;--violet:#9b83ff;--line:rgba(255,255,255,.1)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 85%);z-index:-2}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1140px,calc(100% - 44px));margin:auto}
+    nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{font:700 22px "Space Grotesk";letter-spacing:3px}.brand span{color:var(--cyan)}
+    .links{display:flex;gap:32px;color:#b9c2d4;font-size:14px}.links a:hover{color:var(--cyan)}
+    .nav-cta,.btn{border:1px solid rgba(101,230,224,.45);border-radius:999px;padding:12px 19px;font-weight:600;font-size:13px;transition:.25s;display:inline-flex;align-items:center;gap:9px}
+    .nav-cta:hover,.btn:hover{background:var(--cyan);color:#071014;transform:translateY(-2px);box-shadow:0 8px 30px #65e6e033}
+    .menu{display:none;background:none;border:0;color:white;font-size:25px}
+    .hero{min-height:690px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;padding:75px 0 95px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:30px;padding:8px 13px;color:#c7d3e7;font-size:12px;letter-spacing:1.2px;text-transform:uppercase}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+    h1{font:600 clamp(48px,6vw,76px)/1.04 "Space Grotesk";letter-spacing:-3.5px;margin:25px 0 22px}
+    h1 .gradient{background:linear-gradient(100deg,var(--cyan),#a5a0ff 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{color:var(--muted);font-size:17px;line-height:1.8;max-width:510px}
+    .actions{display:flex;gap:13px;align-items:center;margin-top:32px;flex-wrap:wrap}.btn.primary{background:var(--cyan);color:#071014;border-color:var(--cyan)}.btn.secondary{border-color:var(--line);color:#dce4f3}
+    .note{font-size:12px;color:#758198;margin-top:23px}
+    .visual{height:470px;position:relative;display:grid;place-items:center}
+    .orb{width:min(360px,75vw);aspect-ratio:1;border-radius:50%;position:relative;background:radial-gradient(circle at 35% 28%,#b6fff5 0,#58cfc9 8%,#5c6bd8 34%,#28204d 58%,#0b1020 72%);box-shadow:0 0 80px #7069ff55, inset -30px -30px 60px #080b14;animation:float 6s ease-in-out infinite}
+    .orb:before,.orb:after{content:"";position:absolute;inset:-28px;border:1px solid #8c8aff66;border-radius:50%;transform:rotate(-24deg) scaleY(.38)}
+    .orb:after{inset:-55px;transform:rotate(35deg) scaleY(.32);border-color:#65e6e066}
+    .orbit{position:absolute;width:430px;height:430px;border:1px solid #ffffff18;border-radius:50%;transform:rotate(-25deg) scaleY(.38)}
+    .spark{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 22px var(--cyan);top:74px;right:85px}
+    .float-card{position:absolute;background:#121a2bdc;border:1px solid #ffffff20;backdrop-filter:blur(16px);border-radius:15px;padding:15px 18px;box-shadow:0 20px 50px #0005}
+    .float-card small{color:#8996ad;display:block;font-size:10px;letter-spacing:1px}.float-card strong{font:600 20px "Space Grotesk"}
+    .fc1{left:0;top:95px}.fc2{right:0;bottom:85px}.fc2 strong{color:var(--cyan)}
+    section{padding:88px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 44px}.kicker{color:var(--cyan);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+    h2{font:600 clamp(32px,4vw,46px) "Space Grotesk";letter-spacing:-1.5px;margin:13px 0}.section-head p{color:var(--muted);line-height:1.7}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{padding:27px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,#121a2a,#0c111d);transition:.3s}
+    .card:hover{transform:translateY(-7px);border-color:#65e6e077;box-shadow:0 18px 50px #0004}.icon{width:45px;height:45px;border-radius:13px;display:grid;place-items:center;background:#65e6e018;color:var(--cyan);font-size:21px}
+    .card h3{font:600 19px "Space Grotesk";margin:22px 0 10px}.card p{color:var(--muted);font-size:14px;line-height:1.75;margin:0}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0e1421}
+    .stat{text-align:center;padding:28px 12px;border-right:1px solid var(--line)}.stat:last-child{border:0}.stat strong{font:600 32px "Space Grotesk";display:block}.stat span{font-size:12px;color:var(--muted)}
+    .cta{border:1px solid #8e8aff55;border-radius:25px;padding:55px 25px;text-align:center;background:radial-gradient(ellipse at 50% 120%,#6358b733,transparent 65%),#101625}
+    .cta p{color:var(--muted);margin:0 auto 25px;max-width:490px;line-height:1.7}
+    footer{border-top:1px solid var(--line);padding:27px 0;color:#78849b;font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-18px) rotate(2deg)}}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:65px;text-align:center}.lead{margin:auto}.actions{justify-content:center}.visual{height:390px}.orb{width:280px}.orbit{width:340px;height:340px}.fc1{left:4%;top:60px}.fc2{right:3%;bottom:55px}.cards{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+    @media(max-width:560px){nav{height:70px}.links,.nav-cta{display:none}.menu{display:block}.links.open{display:flex;position:absolute;top:70px;left:0;right:0;background:#0d1422;padding:22px;flex-direction:column;gap:20px;border-bottom:1px solid var(--line);z-index:5}.hero{min-height:auto;padding:65px 0 40px}h1{letter-spacing:-2.5px}.visual{height:330px}.orb{width:230px}.orbit{width:285px;height:285px}.float-card{padding:11px 13px}.fc1{top:35px}.fc2{bottom:35px}.float-card strong{font-size:17px}section{padding:65px 0}.stats .stat{padding:23px 8px}.stat strong{font-size:27px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <nav>
+      <a class="brand" href="#">NEX<span>O</span>RA</a>
+      <div class="links" id="navLinks"><a href="#home">Home</a><a href="#features">Features</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+      <a class="nav-cta" href="#contact">Let's talk <span>↗</span></a>
+      <button class="menu" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </nav>
+  </header>
+  <main>
+    <div class="wrap hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span> The future starts here</div>
+        <h1>Ideas into<br><span class="gradient">impact.</span></h1>
+        <p class="lead">We turn bold ideas into meaningful digital experiences. Explore what's possible when creativity meets technology.</p>
+        <div class="actions"><a class="btn primary" href="#features">Explore what we do <span>↗</span></a><a class="btn secondary" href="#about">Discover Nexora</a></div>
+        <div class="note">✦ Built for curious minds and ambitious ideas.</div>
+      </div>
+      <div class="visual" aria-label="Abstract glowing 3D orb illustration">
+        <div class="orbit"></div><div class="orb"></div><div class="spark"></div>
+        <div class="float-card fc1"><small>CREATIVE ENERGY</small><strong>∞ possibilities</strong></div>
+        <div class="float-card fc2"><small>INNOVATION INDEX</small><strong>98.7%</strong></div>
+      </div>
+    </div>
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head reveal"><div class="kicker">What makes us different</div><h2>Built to move ideas forward.</h2><p>A little imagination, a thoughtful process, and the right technology can change everything.</p></div>
+        <div class="cards">
+          <article class="card reveal"><div class="icon">✧</div><h3>Creative thinking</h3><p>Fresh perspectives and purposeful design that make complex ideas feel simple and memorable.</p></article>
+          <article class="card reveal"><div class="icon">⌘</div><h3>Smart technology</h3><p>Modern tools and thoughtful engineering come together to create experiences that just work.</p></article>
+          <article class="card reveal"><div class="icon">↗</div><h3>Real momentum</h3><p>From first sketch to final launch, every detail is focused on making meaningful progress.</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head reveal"><div class="kicker">A few numbers</div><h2>Small steps. Big possibilities.</h2><p>This is a demo brand, but the ambition is real: make the web a more interesting place.</p></div>
+        <div class="stats reveal">
+          <div class="stat"><strong>24/7</strong><span>Curiosity mode</span></div><div class="stat"><strong>∞</strong><span>Ideas to explore</span></div><div class="stat"><strong>100%</strong><span>Possibility focused</span></div><div class="stat"><strong>01</strong><span>Next big thing: you</span></div>
+        </div>
+      </div>
+    </section>
+    <section id="contact">
+      <div class="wrap">
+        <div class="cta reveal"><div class="kicker">Your move</div><h2>Have an idea? Let's make it real.</h2><p>This demo button is interactive. Try it out, then customise the page with your own brand, content, and links.</p><button class="btn primary" id="helloBtn">Say hello <span>↗</span></button></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap foot"><span class="brand">NEX<span>O</span>RA</span><span>© <span id="year"></span> Nexora. Demo website for learning and testing.</span><span>Designed for the next idea ✦</span></div></footer>
+  <script>
+    const menuBtn=document.getElementById('menuBtn');
+    const navLinks=document.getElementById('navLinks');
+    menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'✕':'☰'});
+    navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰'}));
+    document.getElementById('year').textContent=new Date().getFullYear();
+    document.getElementById('helloBtn').addEventListener('click',()=>alert('Hello! Thanks for checking out Nexora. ✨'));
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>
